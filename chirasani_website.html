@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venkata Reddy Chirasani, Ph.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --bg: #f8f7f4;
+  --bg2: #f1f0ec;
+  --surface: #ffffff;
+  --border: #e2e0db;
+  --border-dark: #c8c5bc;
+  --text: #1a1a18;
+  --text2: #3d3d39;
+  --muted: #7a7870;
+  --accent: #1a5c8a;
+  --accent-light: #e8f1f8;
+  --accent2: #2e7d5e;
+  --accent2-light: #e8f4ef;
+  --unc-blue: #4b9cd3;
+  --gold: #b8860b;
+  --red: #c0392b;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 2.5rem;
+  height: 56px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.nav-brand {
+  font-family: 'Lora', serif;
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a {
+  display: block; padding: 0 1rem; height: 56px; line-height: 56px;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--text2); text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* LAYOUT */
+.page-wrap { max-width: 1060px; margin: 0 auto; padding: 0 2rem; }
+
+/* PROFILE HEADER */
+.profile-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 0 2.5rem;
+}
+.profile-inner {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.profile-photo {
+  width: 180px; height: 180px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #dce8f2 0%, #c5d9eb 100%);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  font-family: 'Source Code Pro', monospace;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.profile-photo-icon { font-size: 2.5rem; opacity: 0.4; }
+.profile-info h1 {
+  font-family: 'Lora', serif;
+  font-size: 1.85rem; font-weight: 600;
+  color: var(--text); line-height: 1.2; margin-bottom: 0.4rem;
+}
+.profile-title {
+  font-size: 1rem; color: var(--text2); margin-bottom: 0.15rem; font-weight: 400;
+}
+.profile-title strong { font-weight: 600; color: var(--accent); }
+.profile-dept { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+.profile-bio {
+  font-size: 0.95rem; color: var(--text2); line-height: 1.65;
+  max-width: 70ch; margin-bottom: 1.4rem;
+  border-left: 3px solid var(--unc-blue);
+  padding-left: 1rem;
+  font-style: italic;
+}
+.profile-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.plink {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  font-size: 0.77rem; color: var(--text2);
+  text-decoration: none; font-weight: 500;
+  transition: all 0.15s; background: var(--white);
+}
+.plink:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.plink.email { border-color: var(--accent); color: var(--accent); }
+
+/* TWO-COLUMN BODY */
+.main-body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 2.5rem;
+  padding: 2.5rem 0 4rem;
+  align-items: start;
+}
+.main-col { display: flex; flex-direction: column; gap: 2.5rem; }
+
+/* SIDEBAR */
+.sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+.sidebar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sidebar-card-head {
+  background: var(--accent);
+  color: white;
+  padding: 0.55rem 1rem;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: 'Source Code Pro', monospace;
+}
+.sidebar-card-head.green { background: var(--accent2); }
+.sidebar-card-head.gold  { background: var(--gold); }
+.sidebar-card-head.gray  { background: #555; }
+.sidebar-card-body { padding: 1rem; }
+.sidebar-row {
+  display: flex; flex-direction: column;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+.sidebar-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sidebar-row .sr-label {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); margin-bottom: 0.15rem;
+  font-family: 'Source Code Pro', monospace;
+}
+.sidebar-row .sr-value { color: var(--text); font-weight: 500; }
+.sidebar-row a { color: var(--accent); text-decoration: none; }
+.sidebar-row a:hover { text-decoration: underline; }
+
+.award-item {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--text2);
+}
+.award-item:last-child { border-bottom: none; }
+.award-year { font-size: 0.68rem; color: var(--muted); font-family: 'Source Code Pro', monospace; }
+
+.tool-group { margin-bottom: 0.8rem; }
+.tool-group:last-child { margin-bottom: 0; }
+.tg-label {
+  font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); margin-bottom: 0.3rem; font-family: 'Source Code Pro', monospace;
+}
+.tool-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tool-pill {
+  font-size: 0.73rem; padding: 0.15rem 0.55rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 2px; color: var(--text2);
+  font-family: 'Source Code Pro', monospace;
+}
+
+/* SECTION BLOCKS */
+.sec {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sec-head {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1.4rem;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); font-family: 'Source Code Pro', monospace;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.sec-head a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0;
+  color: var(--accent); text-decoration: none; text-transform: none;
+}
+.sec-head a:hover { text-decoration: underline; }
+.sec-body { padding: 1.4rem; }
+
+/* NEWS */
+.news-item {
+  display: grid; grid-template-columns: 5rem 1fr;
+  gap: 1rem; padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.news-item:last-child { border-bottom: none; }
+.news-date {
+  font-size: 0.73rem; color: var(--muted);
+  font-family: 'Source Code Pro', monospace;
+  padding-top: 0.1rem; line-height: 1.4;
+}
+.news-text { color: var(--text2); }
+.news-text strong { color: var(--text); }
+.badge {
+  display: inline-block;
+  font-size: 0.65rem; padding: 0.1rem 0.45rem;
+  border-radius: 2px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  vertical-align: middle; margin-right: 0.3rem;
+}
+.badge-pub   { background: #dbeafe; color: #1d4ed8; }
+.badge-award { background: #fef3c7; color: #92400e; }
+.badge-new   { background: #dcfce7; color: #15803d; }
+.badge-talk  { background: #ede9fe; color: #6b21a8; }
+
+/* RESEARCH INTERESTS */
+.interest-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.interest-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 3px; background: var(--bg);
+  border-left: 3px solid var(--accent);
+  transition: background 0.2s;
+}
+.interest-card:hover { background: var(--accent-light); }
+.interest-card:nth-child(even) { border-left-color: var(--accent2); }
+.interest-card:nth-child(even):hover { background: var(--accent2-light); }
+.interest-card h4 {
+  font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 0.35rem;
+  font-family: 'Lora', serif;
+}
+.interest-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+/* PUBLICATIONS */
+.pub-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.8rem;
+  align-items: start;
+}
+.pub-item:last-child { border-bottom: none; padding-bottom: 0; }
+.pub-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem; color: var(--muted);
+  padding-top: 0.15rem; text-align: right;
+}
+.pub-title {
+  font-size: 0.9rem; font-weight: 600; color: var(--text);
+  line-height: 1.4; margin-bottom: 0.25rem;
+}
+.pub-authors { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+.pub-authors strong { color: var(--text2); font-weight: 600; }
+.pub-venue { font-size: 0.8rem; }
+.pub-venue .journal { font-style: italic; color: var(--text2); font-weight: 500; }
+.pub-venue .year { color: var(--muted); }
+.jbadge {
+  display: inline-block; font-size: 0.64rem; padding: 0.08rem 0.4rem;
+  border-radius: 2px; font-weight: 700; vertical-align: middle;
+  margin-left: 0.3rem; letter-spacing: 0.04em;
+}
+.jb-nc    { background: #dbeafe; color: #1d4ed8; }
+.jb-jbc   { background: #fce7f3; color: #9d174d; }
+.jb-sr    { background: #dcfce7; color: #166534; }
+.jb-other { background: #f3f4f6; color: #374151; }
+
+/* EDUCATION */
+.edu-item {
+  display: grid; grid-template-columns: 5.5rem 1fr;
+  gap: 1rem; padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.edu-item:last-child { border-bottom: none; }
+.edu-year {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem; color: var(--muted); padding-top: 0.15rem;
+}
+.edu-degree { font-weight: 600; color: var(--text); }
+.edu-inst { color: var(--text2); font-size: 0.83rem; }
+.edu-field { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+
+/* SERVICE */
+.service-item {
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.88rem; color: var(--text2);
+}
+.service-item:last-child { border-bottom: none; }
+.service-item strong { color: var(--text); }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: #aaa;
+  padding: 1.8rem 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-family: 'Source Code Pro', monospace;
+}
+footer a { color: var(--unc-blue); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 820px) {
+  .profile-inner { grid-template-columns: 1fr; }
+  .profile-photo { width: 120px; height: 120px; }
+  .main-body { grid-template-columns: 1fr; }
+  .sidebar { order: -1; }
+  .interest-grid { grid-template-columns: 1fr; }
+  nav { padding: 0 1rem; }
+  .nav-links a { padding: 0 0.6rem; font-size: 0.76rem; }
+  .page-wrap { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-brand">Venkata Reddy Chirasani, Ph.D.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#education">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PROFILE HEADER -->
+<div id="top" style="background: var(--white); border-bottom: 1px solid var(--border);">
+  <div class="page-wrap">
+    <div class="profile-header" style="border:none;">
+      <div class="profile-inner">
+        <div class="profile-photo">
+          <span class="profile-photo-icon">&#128100;</span>
+          <span>Photo</span>
+        </div>
+        <div class="profile-info">
+          <h1>Venkata Reddy Chirasani, Ph.D.</h1>
+          <p class="profile-title"><strong>Assistant Professor</strong> &nbsp;·&nbsp; Department of Biochemistry &amp; Biophysics</p>
+          <p class="profile-title" style="margin-bottom:0.25rem;"><strong>Director</strong> &nbsp;·&nbsp; R.L. Juliano Structural Bioinformatics Core</p>
+          <p class="profile-dept">University of North Carolina at Chapel Hill &nbsp;|&nbsp; Chapel Hill, NC 27599</p>
+          <p class="profile-bio">
+            I develop and apply molecular dynamics simulations, protein structure modeling, and integrative computational&#8211;experimental approaches to understand how proteins achieve their functions &#8212; and how mutations, ligands, and mechanical forces perturb those functions in disease.
+          </p>
+          <div class="profile-links">
+            <a href="mailto:venkatr@med.unc.edu" class="plink email">&#9993; venkatr@med.unc.edu</a>
+            <a href="https://orcid.org/0000-0003-1416-0438" class="plink" target="_blank">ORCID</a>
+            <a href="https://scholar.google.com/citations?user=vb2ZY3YAAAAJ&hl=en" class="plink" target="_blank">Google Scholar</a>
+            <a href="https://www.med.unc.edu/biochem/directory/venkata-chirasani/" class="plink" target="_blank">UNC Faculty Page</a>
+            <a href="https://www.med.unc.edu/csb/sbi/" class="plink" target="_blank">Bioinformatics Core</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="page-wrap">
+  <div class="main-body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- ABOUT -->
+      <div class="sec reveal" id="about">
+        <div class="sec-head">About</div>
+        <div class="sec-body">
+          <p style="font-size:0.93rem; color:var(--text2); margin-bottom:1rem;">
+            I am an Assistant Professor in the <a href="https://www.med.unc.edu/biochem/" style="color:var(--accent)">Department of Biochemistry &amp; Biophysics</a> at the University of North Carolina at Chapel Hill, and Director of the <a href="https://www.med.unc.edu/csb/sbi/" style="color:var(--accent)">R.L. Juliano Structural Bioinformatics Core</a>. I hold a Ph.D. in Computational Biophysics from the Indian Institute of Technology Madras, and completed postdoctoral training at UNC&#8211;Chapel Hill and Penn State College of Medicine.
+          </p>
+          <p style="font-size:0.93rem; color:var(--text2); margin-bottom:1rem;">
+            My research focuses on understanding protein structure&#8211;function relationships through molecular dynamics simulations, normal mode analysis, and integrative computational&#8211;experimental approaches. Over 15 years of work spans ion channel biology, mechanosensing, oncogenic signaling, lipid transport, and AI-driven structure prediction. I work closely with experimental collaborators to ensure computational analyses directly inform experimental design and mechanistic interpretation.
+          </p>
+          <p style="font-size:0.93rem; color:var(--text2);">
+            As Core Director, I provide computational support to multiple NIH-funded projects across UNC, including multi-project and program-level awards, offering services in protein modeling, molecular simulation, and integrative structural analysis.
+          </p>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div class="sec reveal" id="news">
+        <div class="sec-head">News &amp; Updates</div>
+        <div class="sec-body" style="padding-top:0.6rem; padding-bottom:0.6rem;">
+          <div class="news-item">
+            <div class="news-date">Jun 2025</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Khan et al.</strong> published in <em>J. Biol. Chem.</em> &#8212; Molecular basis for differential PIP&#8322;-mediated association between Vinculin and Metavinculin.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Apr 2025</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Prakash, Li, Chirasani et al.</strong> published in <em>Nature Communications</em> &#8212; G&#945;i as an intracellular pH sensor.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Mar 2025</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Yadav, Swaminathan, Chirasani et al.</strong> &#8212; Allosteric modulation of CB1 receptor by ZCZ011. Published in <em>ACS Bio Med Chem Au</em>.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Feb 2025</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Lopez, Chirasani et al.</strong> &#8212; Structural modifications to pregnane neurosteroids and TLR4 signaling. Published in <em>Frontiers in Immunology</em>.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Feb 2024</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Chirasani et al.</strong> &#8212; EF hand domain and S2&#8211;S3 loop interactions in RyR1. Published in <em>J. Biol. Chem.</em></div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Dec 2023</div>
+            <div class="news-text"><span class="badge badge-pub">Paper</span> <strong>Chirasani et al.</strong> &#8212; Vinculin&#8211;actin directional catch bonding. Published in <em>Nature Communications</em>.</div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Apr 2023</div>
+            <div class="news-text"><span class="badge badge-new">Appointment</span> Joined UNC-Chapel Hill as <strong>Assistant Professor</strong> in Biochemistry &amp; Biophysics and appointed Director of the <strong>R.L. Juliano Structural Bioinformatics Core</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH -->
+      <div class="sec reveal" id="research">
+        <div class="sec-head">Research Interests</div>
+        <div class="sec-body">
+          <div class="interest-grid">
+            <div class="interest-card">
+              <h4>Ion Channel Regulation</h4>
+              <p>Allosteric mechanisms in ryanodine receptors (RyR1) &#8212; how Ca&#178;&#8314;, ATP, and caffeine cooperate to regulate Ca&#178;&#8314; release, and how disease mutations disrupt channel gating.</p>
+            </div>
+            <div class="interest-card">
+              <h4>Mechanobiology</h4>
+              <p>Computational framework for vinculin&#8211;actin directional catch bonding. Rational design of variants disrupting force-direction sensing, linking molecular mechanics to cell migration.</p>
+            </div>
+            <div class="interest-card">
+              <h4>Oncogenic Signaling</h4>
+              <p>Structure&#8211;function analysis of NRAS mutants in melanoma &#8212; how distinct conformational ensembles preferentially engage BRAF and drive MAPK&#8211;ERK signaling.</p>
+            </div>
+            <div class="interest-card">
+              <h4>Lipid Transport Proteins</h4>
+              <p>Multi-microsecond MD simulations of CETP uncovering large-scale conformational transitions and hydrophobic tunnel-mediated neutral lipid transfer between lipoproteins.</p>
+            </div>
+            <div class="interest-card">
+              <h4>Mucin &amp; Airway Biology</h4>
+              <p>Computational modeling of MUC5AC mucin domains to elucidate structural mechanisms driving mucus plug formation and airway obstruction in asthma.</p>
+            </div>
+            <div class="interest-card">
+              <h4>AI-Driven Structure Prediction</h4>
+              <p>Integrating AlphaFold with MD simulations to model flexible, disordered, and glycosylated proteins &#8212; including large-scale mucin assemblies and disease-associated variants.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUBLICATIONS -->
+      <div class="sec reveal" id="publications">
+        <div class="sec-head">
+          Selected Publications
+          <a href="https://scholar.google.com/citations?user=vb2ZY3YAAAAJ&hl=en" target="_blank">Full list on Google Scholar &#8594;</a>
+        </div>
+        <div class="sec-body" style="padding-top:0.4rem; padding-bottom:0.4rem;">
+
+          <div class="pub-item">
+            <span class="pub-num">2025</span>
+            <div>
+              <div class="pub-title">Molecular and functional profiling of G&#945;i as an intracellular pH sensor</div>
+              <div class="pub-authors">Prakash A, Li Z, <strong>Chirasani VR</strong>, Rasquinha JA, Hewitt N, et al.</div>
+              <div class="pub-venue"><span class="journal">Nature Communications</span><span class="jbadge jb-nc">Nat Commun</span> <span class="year">16, 3468 (2025)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2025</span>
+            <div>
+              <div class="pub-title">Molecular basis for differential PIP&#8322;-mediated association between Vinculin and its splice isoform Metavinculin</div>
+              <div class="pub-authors">Khan MAI, <strong>Chirasani VR</strong>, Sarker M, McCormick L, Campbell SL</div>
+              <div class="pub-venue"><span class="journal">Journal of Biological Chemistry</span><span class="jbadge jb-jbc">J Biol Chem</span> <span class="year">301(6):110232 (2025)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2024</span>
+            <div>
+              <div class="pub-title">Structural and functional interaction between EF hand domain and S2&#8211;S3 loop in type-1 ryanodine receptor ion channel</div>
+              <div class="pub-authors"><strong>Chirasani VR</strong>, Elferdink M, Kral M, Carter JS, Heitmann S, Meissner G, Yamaguchi N</div>
+              <div class="pub-venue"><span class="journal">Journal of Biological Chemistry</span><span class="jbadge jb-jbc">J Biol Chem</span> <span class="year">300(2):105606 (2024)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2023</span>
+            <div>
+              <div class="pub-title">Molecular Basis and Cellular Functions of Vinculin-Actin Directional Catch Bonding</div>
+              <div class="pub-authors"><strong>Chirasani VR*</strong>, Khan MAI, Malavade JN, Dokholyan NV, Hoffman BD, Campbell SL</div>
+              <div class="pub-venue"><span class="journal">Nature Communications</span><span class="jbadge jb-nc">Nat Commun</span> <span class="year">14, 8300 (2023)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2022</span>
+            <div>
+              <div class="pub-title">Enhanced BRAF engagement by NRAS mutants capable of promoting melanoma initiation</div>
+              <div class="pub-authors">Murphy BM, Terrell EM, <strong>Chirasani VR</strong>, Weiss TJ, Lew RE, et al.</div>
+              <div class="pub-venue"><span class="journal">Nature Communications</span><span class="jbadge jb-nc">Nat Commun</span> <span class="year">13, 3153 (2022)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2021</span>
+            <div>
+              <div class="pub-title">Two-input protein logic gate for computation in living cells</div>
+              <div class="pub-authors">Vishweshwaraiah YL, Chen J, <strong>Chirasani VR</strong>, Tabdanov ED, Dokholyan NV</div>
+              <div class="pub-venue"><span class="journal">Nature Communications</span><span class="jbadge jb-nc">Nat Commun</span> <span class="year">12, 6615 (2021)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2021</span>
+            <div>
+              <div class="pub-title">Structural and functional interactions between the Ca&#178;&#8314;, ATP and caffeine binding sites of skeletal muscle ryanodine receptor (RyR1)</div>
+              <div class="pub-authors"><strong>Chirasani VR*</strong>, Pasek DA, Meissner G &nbsp;<em style="font-size:0.78rem;color:var(--muted)">(Corresponding author)</em></div>
+              <div class="pub-venue"><span class="journal">Journal of Biological Chemistry</span><span class="jbadge jb-jbc">J Biol Chem</span> <span class="year">297(3):101040 (2021)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2017</span>
+            <div>
+              <div class="pub-title">How Cholesteryl Ester Transfer Protein Can Also Be A Potential Triglyceride Transporter</div>
+              <div class="pub-authors"><strong>Chirasani VR</strong>, Senapati S</div>
+              <div class="pub-venue"><span class="journal">Scientific Reports</span><span class="jbadge jb-sr">Sci Rep</span> <span class="year">7:6159 (2017)</span></div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-num">2016</span>
+            <div>
+              <div class="pub-title">Structural Plasticity of Cholesteryl Ester Transfer Protein Assists Its Lipid Transfer Activity</div>
+              <div class="pub-authors"><strong>Chirasani VR</strong>, Revanasiddappa PD, Senapati S</div>
+              <div class="pub-venue"><span class="journal">Journal of Biological Chemistry</span><span class="jbadge jb-jbc">J Biol Chem</span> <span class="year">291:19462&#8211;19473 (2016)</span></div>
+            </div>
+          </div>
+
+          <p style="margin-top:1.2rem; font-size:0.82rem; color:var(--muted); font-style:italic;">
+            Showing 9 of 43 publications. <a href="https://scholar.google.com/citations?user=vb2ZY3YAAAAJ&hl=en" target="_blank" style="color:var(--accent)">View complete list &#8594;</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="sec reveal" id="education">
+        <div class="sec-head">Education &amp; Academic Appointments</div>
+        <div class="sec-body" style="padding-top:0.4rem; padding-bottom:0.4rem;">
+          <div class="edu-item">
+            <div class="edu-year">2023&#8211;present</div>
+            <div>
+              <div class="edu-degree">Assistant Professor &nbsp;&#183;&nbsp; Director, R.L. Juliano Structural Bioinformatics Core</div>
+              <div class="edu-inst">University of North Carolina at Chapel Hill</div>
+              <div class="edu-field">Department of Biochemistry &amp; Biophysics</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2022&#8211;2023</div>
+            <div>
+              <div class="edu-degree">Research Associate</div>
+              <div class="edu-inst">University of North Carolina at Chapel Hill</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2017&#8211;2022</div>
+            <div>
+              <div class="edu-degree">Postdoctoral Fellow &nbsp;&#183;&nbsp; Computational Biophysics</div>
+              <div class="edu-inst">UNC-Chapel Hill &amp; Penn State College of Medicine</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2012&#8211;2017</div>
+            <div>
+              <div class="edu-degree">Ph.D. &nbsp;&#183;&nbsp; Computational Biophysics</div>
+              <div class="edu-inst">Indian Institute of Technology Madras, Chennai, India</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2007&#8211;2009</div>
+            <div>
+              <div class="edu-degree">M.Tech. &nbsp;&#183;&nbsp; Bioinformatics</div>
+              <div class="edu-inst">University of Hyderabad, India</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2002&#8211;2006</div>
+            <div>
+              <div class="edu-degree">B.Tech. &nbsp;&#183;&nbsp; Biotechnology</div>
+              <div class="edu-inst">Acharya Nagarjuna University, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE -->
+      <div class="sec reveal">
+        <div class="sec-head">Professional Service &amp; Teaching</div>
+        <div class="sec-body" style="padding-top:0.4rem; padding-bottom:0.4rem;">
+          <div class="service-item"><strong>Topic Editor</strong> &#8212; Frontiers in Molecular Biosciences</div>
+          <div class="service-item"><strong>Guest Editor</strong> &#8212; Bioengineering</div>
+          <div class="service-item"><strong>Peer Reviewer</strong> &#8212; Nature Scientific Reports, J. Biol. Chem., Molecular Cancer Therapeutics, and others (<strong>77+ peer reviews</strong>)</div>
+          <div class="service-item"><strong>Instructor</strong> &#8212; BIOC 655: Principles of Cellular and Molecular Biochemistry (protein structure visualization &amp; prediction modules)</div>
+          <div class="service-item"><strong>Mentor</strong> &#8212; Hands-on tutorials in MD simulations and AI-driven modeling for graduate students and collaborators</div>
+        </div>
+      </div>
+
+    </div><!-- end main-col -->
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-head">Contact</div>
+        <div class="sidebar-card-body">
+          <div class="sidebar-row">
+            <span class="sr-label">Email</span>
+            <span class="sr-value"><a href="mailto:venkatr@med.unc.edu">venkatr@med.unc.edu</a></span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Phone</span>
+            <span class="sr-value">(919) 966-5044</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Office</span>
+            <span class="sr-value">3079 Genetic Medicine Building<br>Chapel Hill, NC 27599-7260</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">ORCID</span>
+            <span class="sr-value"><a href="https://orcid.org/0000-0003-1416-0438" target="_blank">0000-0003-1416-0438</a></span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Google Scholar</span>
+            <span class="sr-value"><a href="https://scholar.google.com/citations?user=vb2ZY3YAAAAJ&hl=en" target="_blank">View Profile</a></span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Core Website</span>
+            <span class="sr-value"><a href="https://www.med.unc.edu/csb/sbi/" target="_blank">SBI Core @ UNC</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-head green">By the Numbers</div>
+        <div class="sidebar-card-body">
+          <div class="sidebar-row">
+            <span class="sr-label">Publications</span>
+            <span class="sr-value" style="font-size:1.4rem;font-family:'Lora',serif;color:var(--accent2)">43</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Peer Reviews</span>
+            <span class="sr-value" style="font-size:1.4rem;font-family:'Lora',serif;color:var(--accent2)">77+</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Experience</span>
+            <span class="sr-value" style="font-size:1.4rem;font-family:'Lora',serif;color:var(--accent2)">15+ yrs</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="sr-label">Nature Commun. Papers</span>
+            <span class="sr-value" style="font-size:1.4rem;font-family:'Lora',serif;color:var(--accent2)">7+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-head gold">Honors &amp; Awards</div>
+        <div class="sidebar-card-body">
+          <div class="award-item">
+            <div class="award-year">2017</div>
+            Best Research Scholar Award, IIT Madras
+          </div>
+          <div class="award-item">
+            <div class="award-year">2017</div>
+            International Travel Award, Biophysical Society
+          </div>
+          <div class="award-item">
+            <div class="award-year">2017</div>
+            Best Oral Presentation, Modeling of Chemical &amp; Biological (Re)Activity Int'l Conference
+          </div>
+          <div class="award-item">
+            <div class="award-year">2011</div>
+            BINC Bioinformatics National Certification Exam, India
+          </div>
+          <div class="award-item">
+            <div class="award-year">2010</div>
+            GATE Life Sciences (Rank 672), IITs/IISc Bangalore
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-head gray">Technical Skills</div>
+        <div class="sidebar-card-body">
+          <div class="tool-group">
+            <div class="tg-label">MD Simulation</div>
+            <div class="tool-pills">
+              <span class="tool-pill">GROMACS</span>
+              <span class="tool-pill">AMBER</span>
+              <span class="tool-pill">NAMD</span>
+            </div>
+          </div>
+          <div class="tool-group">
+            <div class="tg-label">Structure / Docking</div>
+            <div class="tool-pills">
+              <span class="tool-pill">AlphaFold</span>
+              <span class="tool-pill">MODELLER</span>
+              <span class="tool-pill">AutoDock-Vina</span>
+            </div>
+          </div>
+          <div class="tool-group">
+            <div class="tg-label">Programming</div>
+            <div class="tool-pills">
+              <span class="tool-pill">Python</span>
+              <span class="tool-pill">PERL</span>
+              <span class="tool-pill">Shell</span>
+              <span class="tool-pill">C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end sidebar -->
+
+  </div><!-- end main-body -->
+</div>
+
+<!-- CONTACT SECTION -->
+<div style="background: var(--white); border-top: 1px solid var(--border);" id="contact">
+  <div class="page-wrap" style="padding-top: 2.5rem; padding-bottom: 2.5rem;">
+    <p style="font-family:'Source Code Pro',monospace; font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); border-bottom:2px solid var(--border); padding-bottom:0.6rem; margin-bottom:1.5rem;">Contact &amp; Collaboration</p>
+    <p style="font-size:0.93rem; color:var(--text2); max-width:60ch; margin-bottom:1.5rem;">
+      I welcome inquiries about <strong>research collaboration</strong>, <strong>graduate and postdoctoral opportunities</strong>, and access to <strong>Structural Bioinformatics Core services</strong>. Please feel free to reach out by email.
+    </p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="mailto:venkatr@med.unc.edu" class="plink email">&#9993; venkatr@med.unc.edu</a>
+      <a href="https://www.med.unc.edu/csb/sbi/" class="plink" target="_blank">Bioinformatics Core &#8599;</a>
+      <a href="https://www.med.unc.edu/biochem/directory/venkata-chirasani/" class="plink" target="_blank">UNC Faculty Profile &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Venkata Reddy Chirasani, Ph.D. &nbsp;&#183;&nbsp;
+    Assistant Professor, Dept. of Biochemistry &amp; Biophysics &nbsp;&#183;&nbsp;
+    University of North Carolina at Chapel Hill
+  </p>
+  <p style="margin-top:0.4rem;">
+    <a href="mailto:venkatr@med.unc.edu">venkatr@med.unc.edu</a>
+    &nbsp;&#183;&nbsp;
+    <a href="https://orcid.org/0000-0003-1416-0438" target="_blank">ORCID</a>
+    &nbsp;&#183;&nbsp;
+    <a href="https://scholar.google.com/citations?user=vb2ZY3YAAAAJ&hl=en" target="_blank">Google Scholar</a>
+    &nbsp;&#183;&nbsp;
+    <a href="https://www.med.unc.edu/csb/sbi/" target="_blank">SBI Core</a>
+  </p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
